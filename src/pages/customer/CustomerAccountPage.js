@@ -45,14 +45,12 @@ export class CustomerAccountPage {
     await expect(this.accountDataLine).toContainText(text);
   }
 
-  async selectAccount(accountNumber) {
-    await this.accountIdDropDown.selectOption({ label: accountNumber });
-  }
+  // selects one of the accounts of the logged in customer by its position
+  // and returns the number of this account
+  async selectAccountByIndex(index) {
+    await this.accountIdDropDown.selectOption({ index });
 
-  async assertAccountOptions(accountNumbers) {
-    await expect(this.accountIdDropDown.locator('option')).toHaveText(
-      accountNumbers,
-    );
+    return this.accountIdDropDown.locator('option').nth(index).innerText();
   }
 
   async assertOpenAccountMessageIsVisible() {
