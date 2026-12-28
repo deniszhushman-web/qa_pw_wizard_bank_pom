@@ -27,6 +27,9 @@ export class CustomerAccountPage {
       'Transaction Failed. You can not withdraw amount more than the balance.',
     );
     this.logoutButton = page.getByRole('button', { name: 'Logout' });
+    this.openAccountMessage = page.getByText(
+      'Please open an account with us.',
+    );
   }
 
   async open() {
@@ -42,6 +45,18 @@ export class CustomerAccountPage {
     await expect(this.accountDataLine).toContainText(text);
   }
 
+  async selectAccount(accountNumber) {
+    await this.accountIdDropDown.selectOption(accountNumber);
+  }
+
+  async assertOpenAccountMessageIsVisible() {
+    await expect(this.openAccountMessage).toBeVisible();
+  }
+
+  async assertWithdrawSuccessfulMessageIsVisible() {
+    await expect(this.page.getByText('Transaction successful')).toBeVisible();
+  }
+
   async clickDepositButton() {
     await this.depositButton.click();
   }
@@ -52,6 +67,8 @@ export class CustomerAccountPage {
 
   async clickWithdrawlButton() {
     await this.withdrawlButton.click();
+    // the deposit form has the same input, wait until it is replaced
+    await expect(this.withdrawlFormButton).toBeVisible();
   }
 
   async fillAmountInputField(amount) {
