@@ -72,9 +72,21 @@ test('Deposit of zero does not change the balance', async () => {
 
 test('Account data changes when another account is selected', async () => {
   await loginAs('Harry Potter');
-  await accountPage.selectAccount('number:1005');
+  // by default Harry Potter owns the accounts 1004, 1005 and 1006
+  await accountPage.assertAccountOptions(['1004', '1005', '1006']);
+  await accountPage.selectAccount('1005');
   await accountPage.assertAccountLineContainsText('Account Number : 1005');
   await accountPage.assertAccountLineContainsText('Currency : Pound');
+});
+
+test('Customer can log out and log in as another customer', async () => {
+  await loginAs('Harry Potter');
+  await accountPage.clickLogoutButton();
+  await loginPage.waitForOpened();
+  await loginPage.assertSelectCustomerDropdownContainsValue('');
+  await loginPage.assertLoginButtonIsHidden();
+  await loginAs('Ron Weasly');
+  await accountPage.assertAccountLineContainsText('Account Number : 1007');
 });
 
 test('Customer can reset the transactions list', async () => {
