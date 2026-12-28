@@ -46,7 +46,13 @@ export class CustomerAccountPage {
   }
 
   async selectAccount(accountNumber) {
-    await this.accountIdDropDown.selectOption(accountNumber);
+    await this.accountIdDropDown.selectOption({ label: accountNumber });
+  }
+
+  async assertAccountOptions(accountNumbers) {
+    await expect(this.accountIdDropDown.locator('option')).toHaveText(
+      accountNumbers,
+    );
   }
 
   async assertOpenAccountMessageIsVisible() {
