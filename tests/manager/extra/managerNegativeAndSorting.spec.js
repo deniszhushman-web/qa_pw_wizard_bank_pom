@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { AddCustomerPage } from '../../../src/pages/manager/AddCustomerPage';
+import { BankManagerMainPage } from '../../../src/pages/manager/BankManagerMainPage';
 import { CustomersListPage } from '../../../src/pages/manager/CustomersListPage';
 import { OpenAccountPage } from '../../../src/pages/manager/OpenAccountPage';
 import { CustomerLoginPage } from '../../../src/pages/customer/CustomerLoginPage';
@@ -27,8 +28,10 @@ test('Manager cannot add a duplicate customer', async ({ page }) => {
 test('Manager cannot add a customer with empty fields', async ({ page }) => {
   const addCustomerPage = new AddCustomerPage(page);
   const customersPage = new CustomersListPage(page);
+  const mainPage = new BankManagerMainPage(page);
 
-  await addCustomerPage.open();
+  await mainPage.open();
+  await mainPage.clickAddCustomerButton();
   await addCustomerPage.clickAddCustomerFormButton();
   await addCustomerPage.assertFieldIsInvalid(addCustomerPage.firstNameField);
   await customersPage.open();
