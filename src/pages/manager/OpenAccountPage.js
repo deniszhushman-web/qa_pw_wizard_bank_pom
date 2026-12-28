@@ -19,7 +19,7 @@ export class OpenAccountPage {
   }
 
   async selectCustomer(customerName) {
-    await this.customerDropDown.selectOption(customerName);
+    await this.customerDropDown.selectOption({ label: customerName });
   }
 
   async selectCurrency(currency) {
@@ -35,9 +35,8 @@ export class OpenAccountPage {
   }
 
   async assertCustomerDropDownIsInvalid() {
-    await expect(this.customerDropDown).toHaveJSProperty(
-      'validity.valid',
-      false,
-    );
+    await expect(
+      this.customerDropDown.and(this.page.locator(':invalid')),
+    ).toBeVisible();
   }
 }

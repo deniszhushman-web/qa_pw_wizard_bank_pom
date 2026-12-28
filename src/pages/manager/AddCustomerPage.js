@@ -45,6 +45,6 @@ export class AddCustomerPage {
   }
 
   async assertFieldIsInvalid(field) {
-    await expect(field).toHaveJSProperty('validity.valid', false);
+    await expect(field.and(this.page.locator(':invalid'))).toBeVisible();
   }
 }

@@ -16,6 +16,10 @@ export class BankManagerMainPage {
     await this.page.goto('/angularJs-protractor/BankingProject/#/manager');
   }
 
+  async clickAddCustomerButton() {
+    await this.addCustomerButton.click();
+  }
+
   async clickOpenAccountButton() {
     await this.openAccountButton.click();
   }
