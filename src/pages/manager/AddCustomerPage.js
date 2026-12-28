@@ -7,7 +7,7 @@ export class AddCustomerPage {
     this.lastNameField = page.getByPlaceholder('Last Name');
     this.postCodeField = page.getByPlaceholder('Post Code');
     this.addCustomerFormButton = page
-      .getByRole('form')
+      .locator('form')
       .getByRole('button', { name: 'Add Customer' });
   }
 
